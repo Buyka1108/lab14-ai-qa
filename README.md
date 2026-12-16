@@ -1028,3 +1028,28 @@ AI-ийн гаргасан хариултыг шууд зөв гэж үзэхг�
 шинжилгээ гаргуулж, инженерээр хянуулан,
 автомат тестээр баталгаажуулах human-in-the-loop
 аргыг ашиглах нь тохиромжтой гэж дүгнэсэн.
+
+
+## 10. Fresh clone баталгаажуулалт
+
+GitHub repository-г шинэ хавтаст clone хийж,
+Python болон Node.js орчныг шинээр бэлтгэн
+төслийг ажиллуулсан.
+
+| Шалгалт | Үр дүн |
+|---|---|
+| Python pytest | 94 passed in 0.15s |
+| npm ci | 0 vulnerabilities |
+| Playwright | 3 passed in 3.3s |
+| Staff data quality | 296 мөр, өмнөх үр дүнтэй ижил |
+| k-anonymity | k=1 нөхцөлтэй 61 бичлэг |
+| users.csv | 20 мөр, 0 алдаа, PASS |
+| users-bad.csv | 19 мөр, 5 алдаа, FAIL (хүлээгдсэн үр дүн) |
+
+Нотлох файлууд:
+
+- results/fresh-pytest.txt
+- results/fresh-playwright.txt
+
+GitHub-аас шинээр татсан төсөл дээр бүх
+үндсэн тест амжилттай ажилласан.
