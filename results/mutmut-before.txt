@@ -1,0 +1,2 @@
+/home/bbuyk/lab14-ai-qa/venv/lib/python3.14/site-packages/mutmut/configuration.py:189: UserWarning: The config paths_to_mutate is deprecated. Please rename it to source_paths
+  warnings.warn("The config paths_to_mutate is deprecated. Please rename it to source_paths")
