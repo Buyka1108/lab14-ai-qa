@@ -1,0 +1,234 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/bbuyk/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/bbuyk/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 39 items
+
+tests_ai/test_validators.py::test_email_valid[minimal] PASSED            [  2%]
+tests_ai/test_validators.py::test_email_valid[dot-in-local] PASSED       [  5%]
+tests_ai/test_validators.py::test_email_valid[several-dots] PASSED       [  7%]
+tests_ai/test_validators.py::test_email_valid[one-char-local] PASSED     [ 10%]
+tests_ai/test_validators.py::test_email_valid[mytest-is-another-domain] PASSED [ 12%]
+tests_ai/test_validators.py::test_email_valid[test-co-is-another-domain] PASSED [ 15%]
+tests_ai/test_validators.py::test_email_valid[testcom-in-local] PASSED   [ 17%]
+tests_ai/test_validators.py::test_email_requires_exactly_one_at[no-at] PASSED [ 20%]
+tests_ai/test_validators.py::test_email_requires_exactly_one_at[empty-string] PASSED [ 23%]
+tests_ai/test_validators.py::test_email_requires_exactly_one_at[double-at] FAILED [ 25%]
+tests_ai/test_validators.py::test_email_requires_exactly_one_at[two-separated-at] FAILED [ 28%]
+tests_ai/test_validators.py::test_email_requires_exactly_one_at[trailing-at] FAILED [ 30%]
+tests_ai/test_validators.py::test_email_requires_dot_after_at[domain-without-dot] FAILED [ 33%]
+tests_ai/test_validators.py::test_email_requires_dot_after_at[dot-only-before-at] FAILED [ 35%]
+tests_ai/test_validators.py::test_email_requires_dot_after_at[empty-domain] FAILED [ 38%]
+tests_ai/test_validators.py::test_email_requires_non_empty_local_part[empty-local] FAILED [ 41%]
+tests_ai/test_validators.py::test_email_requires_non_empty_local_part[only-at] FAILED [ 43%]
+tests_ai/test_validators.py::test_email_rejects_test_com[test-com] PASSED [ 46%]
+tests_ai/test_validators.py::test_email_rejects_test_com[test-com-dotted-local] PASSED [ 48%]
+tests_ai/test_validators.py::test_password_weak[len0] PASSED             [ 51%]
+tests_ai/test_validators.py::test_password_weak[len1] PASSED             [ 53%]
+tests_ai/test_validators.py::test_password_weak[len7-letters] PASSED     [ 56%]
+tests_ai/test_validators.py::test_password_weak[len7-digits] PASSED      [ 58%]
+tests_ai/test_validators.py::test_password_weak[len7-mixed] PASSED       [ 61%]
+tests_ai/test_validators.py::test_password_weak[len7-symbols] PASSED     [ 64%]
+tests_ai/test_validators.py::test_password_medium[len8-letters] PASSED   [ 66%]
+tests_ai/test_validators.py::test_password_medium[len8-digits] PASSED    [ 69%]
+tests_ai/test_validators.py::test_password_medium[len9-letters] PASSED   [ 71%]
+tests_ai/test_validators.py::test_password_medium[len9-digits] PASSED    [ 74%]
+tests_ai/test_validators.py::test_password_medium[len8-letters-symbols] PASSED [ 76%]
+tests_ai/test_validators.py::test_password_medium[len8-digits-symbols] PASSED [ 79%]
+tests_ai/test_validators.py::test_password_medium[len8-symbols-only] PASSED [ 82%]
+tests_ai/test_validators.py::test_password_strong[len8-one-digit] PASSED [ 84%]
+tests_ai/test_validators.py::test_password_strong[len8-one-letter] PASSED [ 87%]
+tests_ai/test_validators.py::test_password_strong[len8-digit-first] PASSED [ 89%]
+tests_ai/test_validators.py::test_password_strong[len8-uppercase] PASSED [ 92%]
+tests_ai/test_validators.py::test_password_strong[len9-mixed] PASSED     [ 94%]
+tests_ai/test_validators.py::test_password_strong[len9-with-symbols] PASSED [ 97%]
+tests_ai/test_validators.py::test_password_strong[len100] PASSED         [100%]
+
+=================================== FAILURES ===================================
+________________ test_email_requires_exactly_one_at[double-at] _________________
+
+email = 'a@@b.co'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            # '@' огт байхгүй (0 ширхэг)
+            pytest.param("ab.co", id="no-at"),
+            # Хоосон мөрөнд '@' байхгүй
+            pytest.param("", id="empty-string"),
+            # Зэрэгцээ 2 '@' (зааг: 1-ээс нэгээр их)
+            pytest.param("a@@b.co", id="double-at"),
+            # Тусдаа байрласан 2 '@'
+            pytest.param("a@b@c.co", id="two-separated-at"),
+            # Төгсгөлд илүү '@'
+            pytest.param("a@b.co@", id="trailing-at"),
+        ],
+    )
+    def test_email_requires_exactly_one_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.co')
+
+tests_ai/test_validators.py:61: AssertionError
+_____________ test_email_requires_exactly_one_at[two-separated-at] _____________
+
+email = 'a@b@c.co'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            # '@' огт байхгүй (0 ширхэг)
+            pytest.param("ab.co", id="no-at"),
+            # Хоосон мөрөнд '@' байхгүй
+            pytest.param("", id="empty-string"),
+            # Зэрэгцээ 2 '@' (зааг: 1-ээс нэгээр их)
+            pytest.param("a@@b.co", id="double-at"),
+            # Тусдаа байрласан 2 '@'
+            pytest.param("a@b@c.co", id="two-separated-at"),
+            # Төгсгөлд илүү '@'
+            pytest.param("a@b.co@", id="trailing-at"),
+        ],
+    )
+    def test_email_requires_exactly_one_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.co')
+
+tests_ai/test_validators.py:61: AssertionError
+_______________ test_email_requires_exactly_one_at[trailing-at] ________________
+
+email = 'a@b.co@'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            # '@' огт байхгүй (0 ширхэг)
+            pytest.param("ab.co", id="no-at"),
+            # Хоосон мөрөнд '@' байхгүй
+            pytest.param("", id="empty-string"),
+            # Зэрэгцээ 2 '@' (зааг: 1-ээс нэгээр их)
+            pytest.param("a@@b.co", id="double-at"),
+            # Тусдаа байрласан 2 '@'
+            pytest.param("a@b@c.co", id="two-separated-at"),
+            # Төгсгөлд илүү '@'
+            pytest.param("a@b.co@", id="trailing-at"),
+        ],
+    )
+    def test_email_requires_exactly_one_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b.co@')
+
+tests_ai/test_validators.py:61: AssertionError
+_____________ test_email_requires_dot_after_at[domain-without-dot] _____________
+
+email = 'a@b'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            # Домэйнд цэг байхгүй
+            pytest.param("a@b", id="domain-without-dot"),
+            # Цэг зөвхөн '@'-ийн өмнө байгаа нь тооцогдохгүй
+            pytest.param("first.last@com", id="dot-only-before-at"),
+            # '@'-ийн дараах хэсэг хоосон тул цэг байхгүй
+            pytest.param("a@", id="empty-domain"),
+        ],
+    )
+    def test_email_requires_dot_after_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b')
+
+tests_ai/test_validators.py:79: AssertionError
+_____________ test_email_requires_dot_after_at[dot-only-before-at] _____________
+
+email = 'first.last@com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            # Домэйнд цэг байхгүй
+            pytest.param("a@b", id="domain-without-dot"),
+            # Цэг зөвхөн '@'-ийн өмнө байгаа нь тооцогдохгүй
+            pytest.param("first.last@com", id="dot-only-before-at"),
+            # '@'-ийн дараах хэсэг хоосон тул цэг байхгүй
+            pytest.param("a@", id="empty-domain"),
+        ],
+    )
+    def test_email_requires_dot_after_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('first.last@com')
+
+tests_ai/test_validators.py:79: AssertionError
+________________ test_email_requires_dot_after_at[empty-domain] ________________
+
+email = 'a@'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            # Домэйнд цэг байхгүй
+            pytest.param("a@b", id="domain-without-dot"),
+            # Цэг зөвхөн '@'-ийн өмнө байгаа нь тооцогдохгүй
+            pytest.param("first.last@com", id="dot-only-before-at"),
+            # '@'-ийн дараах хэсэг хоосон тул цэг байхгүй
+            pytest.param("a@", id="empty-domain"),
+        ],
+    )
+    def test_email_requires_dot_after_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@')
+
+tests_ai/test_validators.py:79: AssertionError
+____________ test_email_requires_non_empty_local_part[empty-local] _____________
+
+email = '@b.co'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            # Домэйн зөв боловч өмнөх хэсэг хоосон
+            pytest.param("@b.co", id="empty-local"),
+            # Зөвхөн '@': өмнөх хэсэг хоосон, домэйнд цэг ч алга
+            pytest.param("@", id="only-at"),
+        ],
+    )
+    def test_email_requires_non_empty_local_part(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai/test_validators.py:95: AssertionError
+______________ test_email_requires_non_empty_local_part[only-at] _______________
+
+email = '@'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            # Домэйн зөв боловч өмнөх хэсэг хоосон
+            pytest.param("@b.co", id="empty-local"),
+            # Зөвхөн '@': өмнөх хэсэг хоосон, домэйнд цэг ч алга
+            pytest.param("@", id="only-at"),
+        ],
+    )
+    def test_email_requires_non_empty_local_part(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@')
+
+tests_ai/test_validators.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_requires_exactly_one_at[double-at]
+FAILED tests_ai/test_validators.py::test_email_requires_exactly_one_at[two-separated-at]
+FAILED tests_ai/test_validators.py::test_email_requires_exactly_one_at[trailing-at]
+FAILED tests_ai/test_validators.py::test_email_requires_dot_after_at[domain-without-dot]
+FAILED tests_ai/test_validators.py::test_email_requires_dot_after_at[dot-only-before-at]
+FAILED tests_ai/test_validators.py::test_email_requires_dot_after_at[empty-domain]
+FAILED tests_ai/test_validators.py::test_email_requires_non_empty_local_part[empty-local]
+FAILED tests_ai/test_validators.py::test_email_requires_non_empty_local_part[only-at]
+========================= 8 failed, 31 passed in 0.12s =========================
