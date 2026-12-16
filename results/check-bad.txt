@@ -1,0 +1,11 @@
+File: users-bad.csv
+--------------------------------------------------
+DQ-01: Expected 20 rows, got 19
+DQ-02: Row 3: Duplicate email: arin.velora@example.com
+DQ-03: Row 4: Invalid email: daren.solvik
+DQ-04: Row 5: Invalid age: 120
+DQ-05: Row 6: Empty field: country
+--------------------------------------------------
+Total rows: 19
+Total errors: 5
+FAIL: Data quality violations found.

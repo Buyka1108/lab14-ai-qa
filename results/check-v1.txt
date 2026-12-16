@@ -1,0 +1,6 @@
+File: users.csv
+--------------------------------------------------
+--------------------------------------------------
+Total rows: 20
+Total errors: 0
+PASS: All data quality checks passed.
